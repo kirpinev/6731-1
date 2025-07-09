@@ -1,6 +1,11 @@
 const app = document.getElementById('app');
 
 function renderLanding() {
+  // Если уже была заглушка, не показываем лендинг
+  if (localStorage.getItem('placeholderShown') === '1') {
+    renderPlaceholder();
+    return;
+  }
   app.innerHTML = `
     <div class="landing">
       <img src="img/calendar.png" alt="Календарь" class="landing__img" />
@@ -31,7 +36,7 @@ function renderLanding() {
               <div class="landing__param-value">0 ₽</div>
             </div>
             <div>
-              <div class="landing__param-label">Со второго использования</div>
+              <div class="landing__param-label">Каждое использование</div>
               <div class="landing__param-value">249 ₽ за каждый раз</div>
             </div>
           </div>
@@ -44,7 +49,12 @@ function renderLanding() {
       </div>
     </div>
   `;
-  document.getElementById('sendBtn').onclick = renderPlaceholder;
+  document.getElementById('sendBtn').onclick = () => {
+    localStorage.setItem('placeholderShown', '1');
+    renderPlaceholder();
+    // Очищаем историю, чтобы нельзя было вернуться назад
+    history.replaceState(null, '', location.href);
+  };
 }
 
 function renderPlaceholder() {
@@ -57,6 +67,8 @@ function renderPlaceholder() {
       </div>
     </div>
   `;
+  // Очищаем историю, чтобы нельзя было вернуться назад
+  history.replaceState(null, '', location.href);
 }
 
 renderLanding(); 
