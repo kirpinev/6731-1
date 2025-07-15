@@ -1,6 +1,22 @@
 const app = document.getElementById('app');
 
+function sendAnalyticsEvent(gaEvent, ymEvent) {
+  // Google Analytics
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', gaEvent);
+  }
+  // Yandex Metrika
+  if (typeof window.ym === 'function') {
+    window.ym(96171108, 'reachGoal', ymEvent);
+  }
+}
+
 function renderLanding() {
+  // Отправляем событие просмотра экрана только один раз за сессию
+  if (!sessionStorage.getItem('landingViewed')) {
+    sendAnalyticsEvent('5231_page_view_zkd_var1', '5231_page_view_zkd_var1');
+    sessionStorage.setItem('landingViewed', '1');
+  }
   // Если уже была заглушка, не показываем лендинг
   if (localStorage.getItem('placeholderShown') === '1') {
     renderPlaceholder();
@@ -58,6 +74,11 @@ function renderLanding() {
 }
 
 function renderPlaceholder() {
+  // Отправляем событие просмотра финальной страницы только один раз за сессию
+  if (!sessionStorage.getItem('endPageViewed')) {
+    sendAnalyticsEvent('5231_end_page_view_zkd_var1', '5231_end_page_view_zkd_var1');
+    sessionStorage.setItem('endPageViewed', '1');
+  }
   app.innerHTML = `
     <div class="placeholder">
       <img src="img/moai.png" alt="Moai" class="placeholder__img" />
