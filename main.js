@@ -14,7 +14,7 @@ function sendAnalyticsEvent(gaEvent, ymEvent) {
 function renderLanding() {
   // Отправляем событие просмотра экрана только один раз за сессию
   if (!sessionStorage.getItem('landingViewed')) {
-    sendAnalyticsEvent('5231_page_view_zkd_var1', '5231_page_view_zkd_var1');
+    sendAnalyticsEvent('6731_page_view_var1', '6731_page_view_var1');
     sessionStorage.setItem('landingViewed', '1');
   }
   // Если уже была заглушка, не показываем лендинг
@@ -24,45 +24,38 @@ function renderLanding() {
   }
   app.innerHTML = `
     <div class="landing">
-      <img src="img/calendar.png" alt="Календарь" class="landing__img" />
+      <div class="landing__hero">
+        <img src="img/Image.png" alt="Календарь и символ рубля" class="landing__hero-img" />
+      </div>
       <div class="landing__content">
-        <div class="landing__title">Зарплата каждый день</div>
+        <div class="landing__title">Упростите регулярные платежи</div>
         <div class="landing__desc">
-          Получать заработанные деньги теперь можно хоть каждый день — не нужно ждать зарплату или аванс
+          Настройте автоплатежи за ЖКУ, связь, интернет, налоги или подписки - и больше не пропускайте оплату
         </div>
         <ul class="landing__list">
-          <li><img src="img/rub-flag.svg" class="landing__list-icon" alt="Рубль" />Взять деньги можно в счёт будущей зарплаты</li>
-          <li><img src="img/clock.svg" class="landing__list-icon" alt="Часы" />Получить заработанные деньги можно столько раз, сколько хотите</li>
-          <li><img src="img/percent.svg" class="landing__list-icon" alt="0%" />Не нужно платить проценты — это не кредит и не заём</li>
-          <li><img src="img/credit.svg" class="landing__list-icon" alt="Кредитная история" />Сервис не испортит кредитную историю</li>
+          <li>
+            <img src="img/IconElementView.png" class="landing__list-icon" alt="Календарь" />
+            <div class="landing__list-text">
+              <span class="landing__list-title">Любые регулярные платежи -</span>
+              <span class="landing__list-desc">под контролем</span>
+            </div>
+          </li>
+          <li>
+            <img src="img/clock.svg" class="landing__list-icon" alt="Часы" />
+            <div class="landing__list-text">
+              <span class="landing__list-title">Уведомим о каждом списании</span>
+              <span class="landing__list-desc">заранее</span>
+            </div>
+          </li>
+          <li>
+            <img src="img/Icon.png" class="landing__list-icon" alt="Рубль" />
+            <div class="landing__list-text">
+              <span class="landing__list-title">Без комиссии и просрочек</span>
+            </div>
+          </li>
         </ul>
-        <div class="landing__params">
-          <div class="landing__params-title">Параметры подключения</div>
-          <div class="landing__params-list">
-            <div>
-              <div class="landing__param-label">Куда подключить сервис</div>
-              <div class="landing__param-value">Зарплатный счёт</div>
-            </div>
-            <div>
-              <div class="landing__param-label">Стоимость сервиса</div>
-              <div class="landing__param-value">Бесплатно, если не пользоваться</div>
-            </div>
-            <div>
-              <div class="landing__param-label">Первое использование</div>
-              <div class="landing__param-value">0 ₽</div>
-            </div>
-            <div>
-              <div class="landing__param-label">Каждое использование</div>
-              <div class="landing__param-value">249 ₽ за каждый раз</div>
-            </div>
-          </div>
-        </div>
-        <div class="landing__docs">
-          Нажимая «Отправить заявку» и вводя секретный код, вы даёте своё согласие с условиями и подписываете документы.<br>
-          Услуга предоставляется партнёром ООО «ДВ».
-        </div>
-        <button class="landing__button" id="sendBtn">Отправить заявку</button>
       </div>
+      <button class="landing__button" id="sendBtn">Подключить автоплатеж</button>
     </div>
   `;
   document.getElementById('sendBtn').onclick = () => {
@@ -76,7 +69,7 @@ function renderLanding() {
 function renderPlaceholder() {
   // Отправляем событие просмотра финальной страницы только один раз за сессию
   if (!sessionStorage.getItem('endPageViewed')) {
-    sendAnalyticsEvent('5231_end_page_view_zkd_var1', '5231_end_page_view_zkd_var1');
+    sendAnalyticsEvent('6731_end_page_view_var1', '6731_end_page_view_var1');
     sessionStorage.setItem('endPageViewed', '1');
   }
   app.innerHTML = `
@@ -85,6 +78,7 @@ function renderPlaceholder() {
       <div class="placeholder__title">Только тссс</div>
       <div class="placeholder__desc">
         Вы поучаствовали в очень важном исследовании, которое поможет улучшить продукт. Вы – наш герой!
+        <br>Продукта не существует
       </div>
     </div>
   `;
